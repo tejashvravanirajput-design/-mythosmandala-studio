@@ -70,33 +70,3 @@ const items=['Script written','Voiceover created','Reel generated','Edits comple
 const checklist=document.getElementById('checklist');items.forEach((t,i)=>{const lab=document.createElement('label');lab.className='check';lab.innerHTML=`<input type="checkbox" data-check="${i}"><span>${t}</span>`;checklist.appendChild(lab)});
 checklist.querySelectorAll('input').forEach(c=>c.addEventListener('change',refreshProgress));function refreshProgress(){const n=[...checklist.querySelectorAll('input')].filter(c=>c.checked).length;document.getElementById('progressText').textContent=`${n} / 5`;document.getElementById('progressBar').style.width=(n*20)+'%';document.getElementById('congrats').textContent=n===5?'Done! Celebrate your reel, and remember to fact-check before posting.':''}
 const menu=document.querySelector('.menu');menu.onclick=()=>{const nav=document.querySelector('.topbar nav');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='60px';nav.style.right='16px';nav.style.flexDirection='column';nav.style.background='#181923';nav.style.padding='14px';nav.style.border='1px solid #333';nav.style.borderRadius='12px'};
-
-// Research-first workflow. The API key stays on the backend server.
-const researchBtn=document.getElementById('researchBtn');
-const researchStatus=document.getElementById('researchStatus');
-const researchOutput=document.getElementById('researchOutput');
-const backendInput=document.getElementById('researchBackend');
-researchBtn.addEventListener('click',async()=>{
-  const topicText=document.getElementById('researchTopic').value.trim();
-  if(!topicText){researchStatus.textContent='Please enter a topic first.';return}
-  researchBtn.disabled=true;researchStatus.textContent='Searching sources and preparing fact-check…';researchOutput.hidden=true;
-  const apiBase=backendInput.value.trim().replace(/\/$/,'');
-  try{
-    const res=await fetch(apiBase+'/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:topicText,language:document.getElementById('researchLanguage').value,duration:document.getElementById('researchDuration').value,watermark:handle.value||'@ReelKatha'})});
-    const data=await res.json();
-    if(!res.ok)throw new Error(data.detail||'Research service error');
-    document.getElementById('researchText').value=data.research_report||'';
-    document.getElementById('scriptText').value=data.script||'';
-    document.getElementById('videoPromptText').value=data.video_prompt||'';
-    researchOutput.hidden=false;researchStatus.textContent='Completed. Check source citations and disputed claims before publishing.';
-    ['researchText','scriptText','videoPromptText'].forEach(id=>document.getElementById(id).dispatchEvent(new Event('input')));
-  }catch(err){researchStatus.textContent='Could not run research: '+err.message+' — check backend URL, server status and API key.'}
-  finally{researchBtn.disabled=false}
-});
-document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  const target=btn.dataset.tab;document.querySelectorAll('.research-output textarea').forEach(t=>t.style.display=t.id===target?'block':'none');
-}));
-document.getElementById('copyResearch').onclick=()=>copyText(document.getElementById('researchText').value);
-document.getElementById('copyScript').onclick=()=>copyText(document.getElementById('scriptText').value);
-document.getElementById('copyVideoPrompt').onclick=()=>copyText(document.getElementById('videoPromptText').value);
