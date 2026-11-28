@@ -1,23 +1,11 @@
-# ReelKatha Studio Upgrade Pack
+# ReelKatha Studio (AI Research removed)
 
-This is a static, mobile-friendly prompt toolkit. It does NOT generate actual images, videos, or voices.
+This frontend version removes the AI Research / fact-check section and its backend API calls. Script prompt, Voice tags, Master prompt, Style library, checklist and other frontend tools remain.
 
-## Included
-- Three separate story perspective modes (Ek Paksh, Doosra Paksh, Dono Paksh)
-- Cartoon Story Reel prompt builder inspired by the reference reel's format (not copied plot)
-- Parallel Universe Studio
-- Master Reel Prompt builder for scene image/video prompts only
-- 24 art style cards (12 existing + 12 new) with preview thumbnails
-- Voice tag helper (tags only, no voice synthesis)
-- Instagram floating link to @mythosmandala
+## Update your GitHub Pages website
+1. Extract this ZIP.
+2. In your GitHub repository, replace these four files with the included files: `index.html`, `app.js`, `styles.css`, and `README.md`.
+3. Commit the changes.
+4. Wait for GitHub Pages to update, then refresh your website.
 
-## Use
-Open `index.html` in a browser, or upload the files and `assets/` folder to your GitHub Pages repository. For GitHub Pages, replace the existing files in your repository with this package's files.
-
-## Files
-- index.html
-- styles.css
-- app.js
-- assets/style-01.jpg through style-24.jpg
-
-No API key is required.
+The separate Python research backend (`server.py`, `requirements.txt`) is no longer needed for this frontend. You may delete those files from the repository and stop/delete the Render service separately if you want, but that is optional.
