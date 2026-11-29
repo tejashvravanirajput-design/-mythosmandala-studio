@@ -1,49 +1,150 @@
-const styles = [{"name": "Andheri Pauranik Roshni", "group": "Original existing", "code": "Dark mythic cinematic setting, deep navy-black shadows, gold rim lighting, temple silhouettes, soft mist, sacred lamps, dramatic but readable characters.", "preview": "assets/style-01.jpg"}, {"name": "Chhaya Kathputli", "group": "Original existing", "code": "Traditional Indian shadow puppetry aesthetic, translucent colored leather silhouettes, perforated ornament, backlit cloth screen, warm lamp glow.", "preview": "assets/style-02.jpg"}, {"name": "Tanjore", "group": "Original existing", "code": "South Indian Tanjore painting look, richly ornamented central figures, embossed gold foil details, jeweled colors, decorative arch and frame.", "preview": "assets/style-03.jpg"}, {"name": "Pahari Miniature", "group": "Original existing", "code": "Pahari/Kangra miniature painting, delicate lines, lyrical hills, fine foliage, graceful profiles, jewel-like muted colors, thin ornamental border.", "preview": "assets/style-04.jpg"}, {"name": "Gond", "group": "Original existing", "code": "Gond folk art with vivid animal and plant motifs filled with dots, short dashes and patterned lines; lively natural forms.", "preview": "assets/style-05.jpg"}, {"name": "Pattachitra", "group": "Original existing", "code": "Odisha Pattachitra-inspired flat saturated colors, bold outlines, stylized profile faces, ornamental floral motifs, traditional border.", "preview": "assets/style-06.jpg"}, {"name": "Kathputli", "group": "Original existing", "code": "Rajasthani string puppet figures, painted wooden faces, textile costume, visible strings and stage curtains, expressive puppet poses.", "preview": "assets/style-07.jpg"}, {"name": "Purani Kahani Kitaab", "group": "Original existing", "code": "Vintage Indian storybook illustration, ink outlines, faded earthy palette, paper grain, comic-like framed scene, gentle crosshatching.", "preview": "assets/style-08.jpg"}, {"name": "Pastel Watercolor", "group": "Original existing", "code": "Soft pastel watercolor wash, paper texture, gentle color bleeding, pastel pink lavender mint sky blue and cream, tender storybook mood.", "preview": "assets/style-09.jpg"}, {"name": "Madhubani", "group": "Original existing", "code": "Bihar Madhubani folk painting, double line borders, densely filled patterns, fish, lotus, peacock and vines, bright traditional colors.", "preview": "assets/style-10.jpg"}, {"name": "Warli", "group": "Original existing", "code": "Warli tribal art, white geometric figures on earthy red-brown ground, circles, triangles and lines, simple village and nature motifs.", "preview": "assets/style-11.jpg"}, {"name": "Kalighat", "group": "Original existing", "code": "Bengal Kalighat painting, flowing bold brush contours, simplified rounded forms, expressive eyes, clean cream background and vivid colors.", "preview": "assets/style-12.jpg"}, {"name": "Claymation", "group": "New", "code": "Handmade clay stop-motion look, rounded sculpted characters, visible fingerprints and soft studio lighting, playful miniature set.", "preview": "assets/style-13.jpg"}, {"name": "Paper Cut Art", "group": "New", "code": "Layered paper-cut illustration, crisp cut edges, stacked colored paper shapes, dimensional shadows, handcrafted collage.", "preview": "assets/style-14.jpg"}, {"name": "Classic Storybook", "group": "New", "code": "Whimsical classic storybook illustration, detailed brushwork, cozy warm palette, expressive characters, enchanted atmosphere.", "preview": "assets/style-15.jpg"}, {"name": "Oil Painting", "group": "New", "code": "Traditional oil painting with visible brush strokes, rich pigments, soft chiaroscuro, painterly texture and cinematic composition.", "preview": "assets/style-16.jpg"}, {"name": "Pencil Sketch", "group": "New", "code": "Graphite pencil drawing, expressive linework, crosshatching, paper texture, grayscale with restrained accents if desired.", "preview": "assets/style-17.jpg"}, {"name": "Ink Wash", "group": "New", "code": "East Asian ink-wash inspired monochrome, fluid brush strokes, soft atmospheric washes, negative space and delicate mist.", "preview": "assets/style-18.jpg"}, {"name": "Steampunk", "group": "New", "code": "Steampunk story illustration with brass gears, copper pipes, vintage gadgets, warm amber glow, imaginative retro-futurist props.", "preview": "assets/style-19.jpg"}, {"name": "Low-Poly 3D", "group": "New", "code": "Low-poly 3D art, faceted geometry, simplified shapes, stylized lighting, clean color blocks and depth.", "preview": "assets/style-20.jpg"}, {"name": "Gothic Illustration", "group": "New", "code": "Gothic storybook illustration, ornate architecture, moody shadows, dramatic silhouettes, mysterious but non-horror atmosphere.", "preview": "assets/style-21.jpg"}, {"name": "Anime", "group": "New", "code": "Original anime-inspired illustration, expressive eyes, dynamic composition, clean cel shading, vivid cinematic colors.", "preview": "assets/style-22.jpg"}, {"name": "Comic Book", "group": "New", "code": "Graphic comic illustration, bold ink contours, halftone textures, energetic framing, expressive poses and punchy color.", "preview": "assets/style-23.jpg"}, {"name": "Cute 3D Cartoon", "group": "New", "code": "Cute family-friendly 3D cartoon, rounded proportions, soft textures, expressive faces, colorful cinematic lighting and charming environment.", "preview": "assets/style-24.jpg"}];
-const $=id=>document.getElementById(id);
-const modeCards=document.querySelectorAll('.mode-card');let activeMode='one';
-modeCards.forEach(card=>card.addEventListener('click',()=>{modeCards.forEach(c=>c.classList.remove('active'));card.classList.add('active');activeMode=card.dataset.mode;updateStoryPrompt()}));
-function fillStyleSelect(id,defaultName){const s=$(id);styles.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;s.appendChild(o)});s.value=defaultName||styles[0].name}
-fillStyleSelect('storyStyle','Andheri Pauranik Roshni');fillStyleSelect('cartoonStyle','Cute 3D Cartoon');fillStyleSelect('parallelStyle','Andheri Pauranik Roshni');fillStyleSelect('masterStyle','Andheri Pauranik Roshni');
-const modeNames={one:'Kahani ka Ek Paksh',other:'Kahani ka Doosra Paksh',both:'Dono Paksh Ek Saath'};
-function updateStoryPrompt(){const topic=$('storyTopic').value.trim()||'[Topic / character / sawaal]';const style=styles.find(s=>s.name===$('storyStyle').value);$('storyPrompt').value=`Create a vertical short-reel story in Roman Hindi / Hinglish.
-MODE: ${modeNames[activeMode]}
-TOPIC: ${topic}
-DURATION: ${$ ('storyLength').value}
-MOOD: ${$ ('storyTone').value}
-ART STYLE: ${style.name} — ${style.code}
+const styles = [
+  {
+    "name": "Pattachitra",
+    "code": "ART STYLE (Odisha ki Pattachitra kala se prerit):\n- Moti kaali outline, sapaat rang, side-profile chehre, badi badaam jaisi aankhein.\n- Rang: gehra laal #B3261E, haldi peela #F2C744, neel #1F3A93, hara #2E7D4F, cream #F4E9D0.\n- Kapdon aur background mein bindiyon aur phool-patti ke design.\n- Chaaron taraf ek sajawati border jo har scene mein same rahe.\nANIMATION:\n- Halka zoom, kirdaar dheere slide hokar aayein, phool aur bindiyan halki chamkein."
+  },
+  {
+    "name": "Kathputli",
+    "code": "ART STYLE (Rajasthani kathputli se prerit):\n- Har kirdaar lakdi ki gudiya jaisa: gol jodon wale haath-pair, bada sir, badi kaajal wali aankhein.\n- Har kirdaar ke sir aur dono haathon se upar tak patle safed dhaage jaate dikhein.\n- Kapde: chamkile laal, peele aur hare ghaghre aur angrakha, sunehri gota-patti ki kinari.\n- Background: kathputli ka chhota manch, laal-peele parde, neeche lakdi ki patti, upar laltein ki garam roshni.\nANIMATION:\n- Kirdaar thode jhatke ke saath, dhaagon se khinch kar chalein aur naachein.\n- Sir aur haath alag-alag hilein; har scene parda khulne se shuru ho."
+  },
+  {
+    "name": "Purani kahani kitaab",
+    "code": "ART STYLE (purani Indian comic kitaab se prerit, kirdaar apne design ke):\n- Saaf kaali ink outline, halki cross-hatching shading.\n- Feeke rang: mitti laal #B5523B, sarson peela #D9A93F, neela #3D6E9E, peela-sa kaagaz #F1E3C2.\n- Halftone bindiyon ki texture aur purane kaagaz jaisa rang, kinaron par halka bhoora daag.\n- Har scene comic panel jaisa, mote kaale frame ke saath; caption peeli patti mein.\nANIMATION:\n- Panel se panel par cut, page palatne jaisa transition, dheema zoom."
+  },
+  {
+    "name": "Pastel watercolor",
+    "code": "ART STYLE (naram pastel watercolor):\n- Koi moti outline nahi.\n- Rang: gulaabi #F4B6C2, lavender #C9B6E4, mint #BDE3D0, aasmani #B8D8F0, cream #FFF4E0.\n- Watercolor ki halki dhulaai, kinaron par rang ka halka phailna, kaagaz ki grain texture.\n- Gol, pyaare chehre, chhoti aankhein; baadal, phool aur chidiya.\nANIMATION:\n- Dheemi fade, rang phailne jaisa transition, kirdaar halke se tairte hue."
+  },
+  {
+    "name": "Madhubani",
+    "code": "ART STYLE (Bihar ki Madhubani kala se prerit):\n- Double outline wali rekhaayein, har khaali jagah patterns se bhari ho.\n- Badi machhli jaisi aankhein, side-profile chehre.\n- Rang: laal, peela, hara, neela, gulaabi, kaali outline.\n- Border mein machhli, mor, kamal aur bel-boote.\nANIMATION:\n- Patterns ek-ek karke bharte hue dikhein, kirdaar dheere pop hon."
+  },
+  {
+    "name": "Warli",
+    "code": "ART STYLE (Maharashtra ki Warli kala se prerit):\n- Mitti jaisa laal-bhura background #8B4A2B, sirf safed rang ki aakritiyan.\n- Insaan aur jaanwar tikon, gol aur lakeer se bane hon.\n- Gol ghere mein naachte log, ped, suraj aur pahad.\n- Chehre par koi detail nahi, sab saada aur jyamitiya.\nANIMATION:\n- Aakritiyan safed chaak se banti hui dikhein, ghere wala naach dheere ghoome."
+  },
+  {
+    "name": "Kalighat",
+    "code": "ART STYLE (Bengal ki Kalighat kala se prerit):\n- Bade, gol, mulayam aakar; moti behti hui brush jaisi outline.\n- Halka cream background, kam cheezein, kirdaar bada aur beech mein.\n- Rang: neela, peela, laal, kaala, halki shading ke saath.\n- Lambi aankhein aur bhaav bhare chehre.\nANIMATION:\n- Brush stroke banne jaisa reveal, kirdaar par dheema zoom."
+  },
+  {
+    "name": "Gond",
+    "code": "ART STYLE (Madhya Pradesh ki Gond kala se prerit):\n- Har aakar ke andar bindiyon aur chhoti lakeeron ka bharav.\n- Jaanwar, ped aur pakshi bade aur rangeen.\n- Chatak rang: peela, narangi, hara, neela, kaale background par.\n- Ped ki shaakhaayein jaanwaron ke seengon jaisi phaili hon.\nANIMATION:\n- Bindiyan ek-ek karke chamkein, patte aur pankh halke hilein."
+  },
+  {
+    "name": "Pahari miniature",
+    "code": "ART STYLE (Himachal ki Pahari aur Kangra miniature painting se prerit):\n- Bahut baarik, naram outline.\n- Komal hare pahad, kele aur aam ke ped, nadi, raat mein chaand.\n- Rang: hara #6E8B3D, gehra neela #2B3A67, gulaabi #E7A2A6, sunehri #D4AF37, safed.\n- Side-profile chehre, lambi aankhein, naazuk kapde.\n- Chaaron taraf patli laal aur sunehri border, jaise miniature painting.\nANIMATION:\n- Bahut dheemi pan, patte aur kapde halke hilein, door pahadon par dhund."
+  },
+  {
+    "name": "Tanjore",
+    "code": "ART STYLE (Tamil Nadu ki Tanjore painting se prerit):\n- Gol, bhare hue chehre; kirdaar beech mein bada, gehre laal ya hare background par.\n- Gehne, mukut aur kapdon par sunehra rang aur laal-hare nag jade hon, ubhre hue lagein.\n- Upar mehraab aur sunehre khambhe; chaaron taraf sunehra frame.\nANIMATION:\n- Sone par chamak ki lakeer guzre, nag timtimayein, bahut dheema zoom."
+  },
+  {
+    "name": "Chhaya kathputli",
+    "code": "ART STYLE (Andhra ki chamde wali chhaya kathputli se prerit):\n- Kirdaar rangeen chamde ki kathputli jaise: paardarshi laal, peele, hare rang, andar chhote chhedon ke design.\n- Peeche safed parda, neeche se diye ki garam roshni, kinaron par andhera.\n- Haath-pair jodon se jude, neeche se lakdi ki patli chhadiyan.\nANIMATION:\n- Roshni ki halki jhilmil, kirdaar parde ke paas-door hon to parchhai badi-chhoti ho, jodon par jhatke wali harkat."
+  },
+  {
+    "name": "Andheri pauranik roshni",
+    "code": "ART STYLE (andhera, pauranik mahal jaisa maahaul):\n- Background gehra neela-kaala #0B0D1A se neeche halka bhoora #2A1F16.\n- Sunehri patli lakeeron se mahal ke khambhe aur mehraab, halke se dikhein.\n- Upar se latakte diye aur taare, beech mein sunehri roshni ki kirnein, dhund ki parten.\n- Kirdaar saaf outline mein, peeche halka sunehra glow.\nANIMATION:\n- Diye jhilmilayein, dhund dheere bahe, sunehre kan upar uthein, glow saans ki tarah ghate-badhe."
+  }
+  ,{
+    "name":"Kalamkari",
+    "code":"ART STYLE (Andhra Pradesh ki Kalamkari kala se prerit):\n- Haath se banayi hui kalam-jaisi bareek siyahi rekhaayein aur prakritik rang.\n- Rang: gerua #A64B32, indigo #263B63, haldi #D4A642, off-white #F4EBDD.\n- Bel-boote, kamal, lataayein aur pauranik kirdaar; kapdon aur background mein detailed floral motifs.\n- Har frame mein patla hand-painted border.\nANIMATION:\n- Rekhaayein dheere-dheere draw hon, rang wash ki tarah bharein, motifs halki movement karein."
+  },{
+    "name":"Phad painting",
+    "code":"ART STYLE (Rajasthan ki Phad scroll painting se prerit):\n- Lambi scroll-katha jaisi composition, ek frame mein kai chhote narrative moments.\n- Flat earthy colors: gerua, kesari, peela, hara, neela aur kaali outline.\n- Lok-devta aur lok-katha ke kirdaar bade, side-profile chehre aur expressive aankhon ke saath.\n- Upar aur neeche decorative floral border.\nANIMATION:\n- Scroll khulne ke saath scenes reveal hon, kirdaar ek-ek karke highlight hon."
+  },{
+    "name":"Cheriyal scroll",
+    "code":"ART STYLE (Telangana ki Cheriyal scroll kala se prerit):\n- Tez laal background #B8322A, cream aur kaali bold outlines.\n- Folk-story panel composition, gol chehre, badi aankhein, rang-birange costumes.\n- Har scene ko scroll ke ek alag panel mein dikhayein, borders mein repetitive patterns.\nANIMATION:\n- Vertical scroll movement, panel-by-panel reveal aur simple expressive gestures."
+  },{
+    "name":"Saura tribal art",
+    "code":"ART STYLE (Odisha ki Saura tribal painting se prerit):\n- Mitti ke rang ka background aur safed/cream geometric stick figures.\n- Insaan, ped, jaanwar aur suraj ko simple lines, triangles aur circles se banayein.\n- Ritual wall-painting jaisi balanced composition, repeated symbols aur rhythmic patterns.\nANIMATION:\n- Figures line-by-line draw hon, community activities mein coordinated movement ho."
+  },{
+    "name":"Bhil painting",
+    "code":"ART STYLE (Bhil adivasi painting se prerit):\n- Kirdaar, ped aur jaanwar rang-birange chhote dots se banein.\n- Bright earthy palette: yellow, red, green, blue, orange; handmade paper texture.\n- Dots ka density aur size form ko define kare, har scene mein lively organic patterns.\nANIMATION:\n- Dots ek-ek karke appear hon aur figures ke andar rangin pattern flow karein."
+  },{
+    "name":"Mysore painting",
+    "code":"ART STYLE (Mysore traditional painting se prerit):\n- Graceful devotional figures, delicate facial features aur fine linework.\n- Muted jewel tones, warm ivory, deep red, emerald green aur antique muted gold.\n- Gold-leaf inspired ornamental details, arches, jewellery aur carefully balanced symmetry.\nANIMATION:\n- Gold details par subtle shimmer, slow camera push-in aur gentle fabric movement."
+  },{
+    "name":"Kerala mural",
+    "code":"ART STYLE (Kerala mural painting se prerit):\n- Strong flowing outlines, expressive eyes aur graceful mythological figures.\n- Traditional palette: red, yellow, green, black and warm cream.\n- Lotus, foliage, temple-inspired ornamental framing and richly patterned costumes.\nANIMATION:\n- Figures graceful poses mein reveal hon, leaves and ornaments subtly move."
+  },{
+    "name":"Mughal miniature",
+    "code":"ART STYLE (Mughal miniature painting se prerit):\n- Intricate fine brushwork, carefully layered architecture and garden settings.\n- Jewel palette: muted ruby, lapis blue, emerald, ivory and antique gold accents.\n- Detailed textiles, patterned carpets, delicate foliage and precise perspective.\nANIMATION:\n- Slow lateral pan across miniature details, gentle movement in trees and garments."
+  },{
+    "name":"Rajasthani miniature",
+    "code":"ART STYLE (Rajasthani miniature painting se prerit):\n- Stylized side-profile faces, elongated eyes, fine contours and ornate costumes.\n- Saturated but balanced colors: saffron, vermilion, indigo, leaf green and ivory.\n- Palaces, jharokhas, lakes and decorative borders in miniature-painting composition.\nANIMATION:\n- Slow parallax between foreground palace, figures and distant landscape."
+  },{
+    "name":"Sanjhi paper art",
+    "code":"ART STYLE (Mathura ki Sanjhi paper-cut art se prerit):\n- Intricate symmetrical cut-paper silhouettes with delicate jaali-like negative spaces.\n- Ivory paper, muted maroon, deep indigo and antique gold accents.\n- Floral vines, peacocks, arches and mythological silhouettes with crisp edges.\nANIMATION:\n- Paper layers unfold gently, cut-out motifs reveal one after another."
+  },{
+    "name":"Kolam line art",
+    "code":"ART STYLE (South Indian Kolam floor designs se prerit):\n- Continuous looping white lines, dots and geometric symmetry on a warm earthy surface.\n- Add restrained turmeric yellow, vermilion and leaf-green accents.\n- Use kolam geometry as borders and scene transitions while keeping characters clearly readable.\nANIMATION:\n- Continuous line draws itself from dot to dot, forming the full pattern smoothly."
+  },{
+    "name":"Pichwai",
+    "code":"ART STYLE (Nathdwara ki Pichwai painting se prerit):\n- Ornate devotional compositions with lotus ponds, cows, peacocks and lush foliage.\n- Deep indigo, forest green, muted crimson, ivory and antique gold details.\n- Fine decorative patterns, symmetrical framing and richly detailed textiles.\nANIMATION:\n- Lotus petals open slowly, peacock feathers shimmer subtly and camera moves gently."
+  }
 
-OUTPUT: 1) Scroll-stopping hook in first 2–3 seconds. 2) Complete spoken-friendly narration with short sentences and a curiosity loop. 3) Meaningful emotional beats and natural ending question/comment prompt. 4) Scene-by-scene breakdown (6–10 scenes): scene number, narration line, visual description, character pose/expression, background, lighting, camera/framing. 5) Detailed IMAGE PROMPT for every scene in selected style. 6) Detailed VIDEO PROMPT for every scene (camera movement, character action, environment motion, transition, duration suggestion); prompts only, do not render media. 7) Character reference descriptions and continuity notes.
+];
+const tags=[['[excited]','Excited / energetic'],['[whisper]','Whisper'],['[serious]','Serious'],['[calm]','Calm'],['[curious]','Curious'],['[warm]','Warm'],['[short pause]','Short pause'],['[laughing]','Laughing'],['[sad]','Sad'],['[dramatic]','Dramatic']];
+const topic=document.getElementById('topic'), scriptPrompt=document.getElementById('scriptPrompt');
+function updateScript(){const t=topic.value.trim()||'[Apna topic yahan likho]';scriptPrompt.value=`Mujhe ek short vertical reel ka Hinglish voiceover script chahiye (Hindi, English letters mein).\n\nTopic: ${t}\nLength: 60–75 seconds (around 150–180 words).\n\nGuidelines:\n1. Pehle 3 seconds mein scroll-stopping hook ho.\n2. Shuru mein sawaal uthao aur jawab end ke paas do.\n3. End mein share/comment karne ki natural wajah do.\n4. Chhote, spoken-friendly sentences.\n5. Lok-manyata ke liye “maana jaata hai” / “kehte hain” use karo.\n6. End mein source/granth mention karo; alternate versions ho to batao.\n\nScript ke baad same script ka emotion-tagged version do, tags jaise [excited], [whisper], [serious], [short pause] ke saath. Emotions meaningful jagah par lagao.`}
+topic.addEventListener('input',updateScript); updateScript();
+const tagWrap=document.getElementById('tagButtons'); tags.forEach(([tag,label])=>{let b=document.createElement('button');b.className='tag';b.textContent=tag+' · '+label;b.onclick=()=>insertTag(tag);tagWrap.appendChild(b)});
+function insertTag(tag){const ta=document.getElementById('voiceText');const start=ta.selectionStart??ta.value.length,end=ta.selectionEnd??ta.value.length;ta.value=ta.value.slice(0,start)+(start&&ta.value[start-1]!==' '?' ':'')+tag+' '+ta.value.slice(end);ta.focus();ta.selectionStart=ta.selectionEnd=start+tag.length+1}
+const handle=document.getElementById('handle'), plainScript=document.getElementById('plainScript'), selectedStyle=document.getElementById('selectedStyle'), masterPrompt=document.getElementById('masterPrompt');
+function updateMaster(){let sty=styles.find(s=>s.name===selectedStyle.value);masterPrompt.value=`I have attached a voiceover audio file. Create a complete animated vertical story reel and provide the final MP4.\n\nSCRIPT (plain, no emotion tags):\n${plainScript.value||'[Paste plain script here]'}\n\nSTYLE: ${sty?sty.code:'[Choose one style card below and insert its code]'}\n\nVIDEO: 1080x1920 (9:16), 30fps, H.264 video and AAC audio. Match duration to audio and add a 1.5-second end card.\nTIMING: Find pauses in the audio and align script lines to pauses. Change scenes on meaningful beats. Captions sync to spoken lines. State any timing estimates.\nART: Generate original illustrations (SVG/code), no internet images. Keep character designs consistent throughout; make a character reference first.\nCAPTIONS: Large, bold, readable Hinglish captions with dark outline. Highlight important words. Never show emotion tags in captions.\nAUDIO: Add subtle original background music and small sound effects. Lower music under narration.\nWATERMARK: ${handle.value||'[your handle]'} in upper-right corner throughout.\nWORKFLOW: 1) Scene list with time/visual/caption. 2) Show six preview frames. 3) Fix issues in previews. 4) Render final MP4. 5) List uncertainties.`}
+handle.addEventListener('input',updateMaster);plainScript.addEventListener('input',updateMaster);selectedStyle.addEventListener('input',updateMaster);updateMaster();
+const grid=document.getElementById('styleGrid');
+styles.forEach((s,i)=>{let card=document.createElement('article');card.className='style-card';card.innerHTML=`<h3>${String(i+1).padStart(2,'0')} · ${escapeHtml(s.name)}</h3><p>Visual art direction and animation instructions for this story style.</p><div class="style-actions"><button class="secondary apply">Use in prompt</button><button class="secondary copycode">Copy code</button><button class="secondary view">View code</button></div>`;card.querySelector('.apply').onclick=()=>{selectedStyle.value=s.name;updateMaster();document.getElementById('master').scrollIntoView({behavior:'smooth'});toast('Style added to master prompt')};card.querySelector('.copycode').onclick=()=>copyText(s.code);card.querySelector('.view').onclick=()=>showStyle(s);grid.appendChild(card)});
+function escapeHtml(str){return str.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.copy').forEach(btn=>btn.onclick=()=>copyText(document.getElementById(btn.dataset.copy).value));
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard')).catch(()=>fallbackCopy(t));if(!navigator.clipboard)fallbackCopy(t)}
+function fallbackCopy(t){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copied to clipboard')}
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
+const modal=document.getElementById('modal');function showStyle(s){document.getElementById('modalTitle').textContent=s.name;document.getElementById('modalCode').textContent=s.code;document.getElementById('modalCopy').onclick=()=>copyText(s.code);modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
+document.getElementById('modalClose').onclick=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')};modal.onclick=e=>{if(e.target===modal)document.getElementById('modalClose').click()};
+const items=['Script written','Voiceover created','Reel generated','Edits completed','Posted'];
+const checklist=document.getElementById('checklist');items.forEach((t,i)=>{const lab=document.createElement('label');lab.className='check';lab.innerHTML=`<input type="checkbox" data-check="${i}"><span>${t}</span>`;checklist.appendChild(lab)});
+checklist.querySelectorAll('input').forEach(c=>c.addEventListener('change',refreshProgress));function refreshProgress(){const n=[...checklist.querySelectorAll('input')].filter(c=>c.checked).length;document.getElementById('progressText').textContent=`${n} / 5`;document.getElementById('progressBar').style.width=(n*20)+'%';document.getElementById('congrats').textContent=n===5?'Done! Celebrate your reel, and remember to fact-check before posting.':''}
+const menu=document.querySelector('.menu');menu.onclick=()=>{const nav=document.querySelector('.topbar nav');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='60px';nav.style.right='16px';nav.style.flexDirection='column';nav.style.background='#FFFCF5';nav.style.padding='14px';nav.style.border='1px solid #DCCFB7';nav.style.borderRadius='12px'};
 
-${activeMode==='both'?'FOR DONO PAKSH MODE: Create TWO complete, full-length story scripts in the same format and quality as Script mode—one from Side A perspective and one from Side B perspective. Each side must have its own hook, complete spoken-friendly Roman Hindi/Hinglish narration, motivations, emotional beats, strengths, courage, skills, admirable qualities, achievements and contributions; include sincere praise (tareef) where supported by the story/tradition, without inventing facts or glorifying harmful acts. For EACH side provide 6–10 scenes, narration, visual description, character pose/expression, background, lighting, framing, detailed image prompt and video prompt, character reference and continuity notes. Do not make either side a short summary. Keep the perspectives fair and distinct, then end with a balanced comparison and viewer question.':'Keep this mode focused on one perspective; do not merge it with the other-side story. For a villain/other-side mode, explain their motivations and inner conflict while avoiding glorifying harm.'}
-Keep any fictional invention clearly framed as story or interpretation; do not invent historical facts.`}
-function updateCartoon(){const topic=$('cartoonTopic').value.trim()||'[New funny/emotional animal story idea]';const style=styles.find(s=>s.name===$('cartoonStyle').value);$('cartoonPrompt').value=`Create an ORIGINAL cartoon short-reel story inspired by the storytelling FORMAT of the user's reference video, not by copying its plot.
-IDEA: ${topic}
-LENGTH: ${$ ('cartoonDuration').value}
-ART STYLE: ${style.name} — ${style.code}
 
-Story formula: quick hook -> introduce cute memorable characters -> simple problem -> suspense or funny misunderstanding -> unexpected twist -> satisfying punchline/emotional payoff. Use easy spoken Roman Hindi/Hinglish, short sentences, child-friendly humor, visual storytelling.
-OUTPUT: story narration, character sheets (same face/body/colors/clothes/props throughout), 6–10 scene breakdowns, each with narration, image prompt, video prompt, background/action/expression, camera framing and suggested transition. End with a playful audience question. Do not generate images, audio or video; prompts only.`}
-function updateParallel(){const idea=$('parallelTopic').value.trim()||'[What-if alternate reality premise]';const style=styles.find(s=>s.name===$('parallelStyle').value);$('parallelPrompt').value=`Create an alternate-universe / “what if” short reel. Clearly label this as FICTIONAL ALTERNATE HISTORY / IMAGINATIVE STORY, not factual narration.
-WHAT IF: ${idea}
-MOOD: ${$ ('parallelMood').value}
-ART STYLE: ${style.name} — ${style.code}
+// Populate the two-sided story tool with the same 12 original art styles.
+const modeStyle = document.getElementById('modeStyle');
+if (modeStyle) styles.forEach(s => { const option=document.createElement('option'); option.value=s.name; option.textContent=s.name; modeStyle.appendChild(option); });
+function buildTwoSidePrompts(){
+  const topicValue=(document.getElementById('modeTopic')?.value||'').trim();
+  const styleName=modeStyle?.value||'';
+  const chosen=styles.find(s=>s.name===styleName);
+  if(!topicValue){toast('Pehle kahani ka topic likho');document.getElementById('modeTopic')?.focus();return;}
+  const styleText=chosen?chosen.code:'Indian folk-art inspired visual treatment; choose a consistent traditional Indian art style.';
+  const shared=`TOPIC: ${topicValue}\nVISUAL STYLE:\n${styleText}\n\nFORMAT: Vertical 9:16 story reel. Keep character designs, costumes, colors and scene continuity consistent. Use original illustrations only.\nRESEARCH: Separate documented facts from lok-katha / popular belief. Mention the source tradition or text and do not present disputed claims as certain.`;
+  document.getElementById('modeOutputOne').value=`PEHLA PAKSH — FIRST PERSPECTIVE\n\n${shared}\n\nTell the story from the first character's / first viewpoint's perspective. Explain their motives, circumstances, choices and strongest argument fairly. Do not make the other side a caricature. End with one question that invites viewers to consider this perspective.`;
+  document.getElementById('modeOutputTwo').value=`DOOSRA PAKSH — ALTERNATE PERSPECTIVE\n\n${shared}\n\nTell the same story from the other character's / alternate viewpoint's perspective. Highlight and praise this side's courage, strengths, good qualities, sacrifices, contributions, skills, noble intentions, and admirable actions where supported by the story. Give this perspective a compelling, respectful, positive portrayal while staying truthful and grounded in the source tradition. Do not unfairly insult or caricature the first side; mention complexity where needed. End with one question that invites viewers to appreciate and compare both perspectives.`;
+  toast('Dono paksh ke prompts taiyar hain');
+}
+document.getElementById('modeGenerate')?.addEventListener('click',buildTwoSidePrompts);
+document.getElementById('modeCopyOne')?.addEventListener('click',()=>copyText(document.getElementById('modeOutputOne').value));
+document.getElementById('modeCopyTwo')?.addEventListener('click',()=>copyText(document.getElementById('modeOutputTwo').value));
 
-OUTPUT: hook, premise and rules of this universe, complete Roman Hindi/Hinglish narration with curiosity loop, character motivations, consequences and a satisfying ending. Then scene-by-scene list (6–10 scenes) with narration, image prompts and video prompts, camera/action/motion cues, suggested duration, transitions, character consistency reference sheet and background details. Add a short end-card question. Media generation is not requested—return prompts only.`}
-function updateMaster(){const style=styles.find(s=>s.name===$('masterStyle').value);$('masterPrompt').value=`Build a production-ready vertical reel prompt package (PROMPTS ONLY; do not render media).
-WATERMARK: ${$ ('handle').value||'@mythosmandala'}
-SCRIPT: ${$ ('masterScript').value||'[Paste narration script]'}
-ART STYLE: ${style.name} — ${style.code}
-FORMAT: 9:16 vertical, scene-based, readable caption placement, consistent character designs.
-
-Return: character reference sheet; scene timing estimate aligned to narration; for each scene its visual description, detailed IMAGE PROMPT, detailed VIDEO PROMPT (camera, movement, character actions, environment, transition); continuity checklist; caption text suggestions; thumbnail prompt; end-card prompt. Keep art style consistent across all scenes. Never generate actual image, audio or video files.`}
-['storyTopic','storyLength','storyTone','storyStyle'].forEach(id=>$(id).addEventListener('input',updateStoryPrompt));['cartoonTopic','cartoonDuration','cartoonStyle'].forEach(id=>$(id).addEventListener('input',updateCartoon));['parallelTopic','parallelMood','parallelStyle'].forEach(id=>$(id).addEventListener('input',updateParallel));['handle','masterScript','masterStyle'].forEach(id=>$(id).addEventListener('input',updateMaster));updateStoryPrompt();updateCartoon();updateParallel();updateMaster();
-const tags=[['[excited]','Excited'],['[whisper]','Whisper'],['[serious]','Serious'],['[calm]','Calm'],['[curious]','Curious'],['[warm]','Warm'],['[short pause]','Short pause'],['[laughing]','Laughing'],['[sad]','Sad'],['[dramatic]','Dramatic']];tags.forEach(([tag,label])=>{const b=document.createElement('button');b.className='tag';b.textContent=tag+' · '+label;b.onclick=()=>{const ta=$('voiceText'),start=ta.selectionStart??ta.value.length,end=ta.selectionEnd??ta.value.length;ta.value=ta.value.slice(0,start)+(start&&ta.value[start-1]!==' '?' ':'')+tag+' '+ta.value.slice(end);ta.focus();ta.selectionStart=ta.selectionEnd=start+tag.length+1};$('tagButtons').appendChild(b)});
-function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copied')}
-$('copyStory').onclick=()=>copyText($('storyPrompt').value);$('refreshStory').onclick=updateStoryPrompt;$('copyCartoon').onclick=()=>copyText($('cartoonPrompt').value);$('copyParallel').onclick=()=>copyText($('parallelPrompt').value);$('copyMaster').onclick=()=>copyText($('masterPrompt').value);$('copyTagged').onclick=()=>copyText($('voiceText').value);
-let toastTimer;function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
-const grid=$('styleGrid');styles.forEach((s,i)=>{const card=document.createElement('article');card.className='style-card';card.dataset.group=s.group;card.innerHTML=`<img src="${s.preview}" loading="lazy" alt="${escapeHtml(s.name)} style preview"><span class="style-badge">${s.group==='New'?'NEW STYLE':'EXISTING'}</span><h3>${String(i+1).padStart(2,'0')} · ${escapeHtml(s.name)}</h3><p>Reference preview and prompt code for consistent story visuals.</p><div class="style-actions"><button class="secondary apply">Use in master</button><button class="secondary copycode">Copy code</button><button class="secondary view">View</button></div>`;card.querySelector('.apply').onclick=()=>{ $('masterStyle').value=s.name;updateMaster();$('master').scrollIntoView({behavior:'smooth'});toast('Style set')};card.querySelector('.copycode').onclick=()=>copyText(s.code);card.querySelector('.view').onclick=()=>showStyle(s);grid.appendChild(card)});
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.style-card').forEach(c=>c.style.display=(f==='all'||c.dataset.group===f)?'':'none')});
-const modal=$('modal');function showStyle(s){$('modalTitle').textContent=s.name;$('modalCode').textContent=s.code;$('modalCopy').onclick=()=>copyText(s.code);modal.classList.add('open');modal.setAttribute('aria-hidden','false')}$('modalClose').onclick=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')};modal.onclick=e=>{if(e.target===modal)$('modalClose').click()};
-const items=['Story prompt prepared','Narration script reviewed','Image prompts prepared','Video prompts prepared','Ready to publish'];items.forEach((t,i)=>{const lab=document.createElement('label');lab.className='check';lab.innerHTML=`<input type="checkbox"><span>${t}</span>`;$('checklist').appendChild(lab)});$('checklist').querySelectorAll('input').forEach(c=>c.addEventListener('change',refreshProgress));function refreshProgress(){const n=[...$('checklist').querySelectorAll('input')].filter(c=>c.checked).length;$('progressText').textContent=`${n} / 5`;$('progressBar').style.width=(n*20)+'%';$('congrats').textContent=n===5?'All prompt-prep steps checked!':''}
-$('menu').onclick=()=>$('nav').classList.toggle('open');
+// Existing original helper sections: generate copy-ready prompts for each tool.
+function setPrompt(outputId, text){const el=document.getElementById(outputId);if(el)el.value=text;}
+document.getElementById('modeTopic')?.addEventListener('input',()=>{});
+document.getElementById('cartoonTopic')?.addEventListener('input',e=>{
+ const t=e.target.value.trim()||'[Topic]';
+ setPrompt('cartoonOutput',`Create a short vertical 9:16 cartoon-style story reel about: ${t}. Use original character designs, expressive but respectful animation, clear scene-by-scene storytelling, readable Hinglish captions, and consistent characters. Keep the narration engaging and fact-check historical or mythological claims; identify folklore as folklore. Do not imitate any copyrighted character or existing reel.`);
+});
+document.getElementById('cartoonCopy')?.addEventListener('click',()=>copyText(document.getElementById('cartoonOutput').value));
+document.getElementById('parallelTopic')?.addEventListener('input',e=>{
+ const t=e.target.value.trim()||'[Original event / character]';
+ setPrompt('parallelOutput',`WHAT-IF / PARALLEL UNIVERSE STORY PROMPT\n\nImagine an alternate fictional timeline based on: ${t}. Clearly label the result as fiction, not historical or scriptural fact. Establish the changed event, show believable consequences, keep character motivations consistent, and end with a thought-provoking twist. Format as a vertical 9:16 reel with scene-by-scene visuals and Hinglish voiceover.`);
+});
+document.getElementById('parallelCopy')?.addEventListener('click',()=>copyText(document.getElementById('parallelOutput').value));
+document.getElementById('sceneScript')?.addEventListener('input',()=>{
+ const story=document.getElementById('sceneScript').value.trim()||'[Paste story / script]';
+ const style=document.getElementById('sceneStyle').value.trim()||'the selected Indian art style';
+ setPrompt('sceneOutput',`Create a scene-by-scene visual prompt plan for this story:\n${story}\n\nVISUAL STYLE: ${style}.\n\nFor every scene provide: scene number, voiceover line, visual description, character action, camera framing, background, lighting, and transition. Keep character appearance, clothing, proportions and palette consistent across all scenes. Vertical 9:16 composition. Use original artwork and avoid reference images.`);
+});
+document.getElementById('sceneStyle')?.addEventListener('input',()=>document.getElementById('sceneScript')?.dispatchEvent(new Event('input')));
+document.getElementById('sceneCopy')?.addEventListener('click',()=>copyText(document.getElementById('sceneOutput').value));
