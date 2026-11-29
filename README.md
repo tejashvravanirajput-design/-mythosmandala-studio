@@ -1,15 +1,5 @@
-# MythosMandala — Royal Heritage Theme
+# Mythos Mandala — Indian Art & Two Perspectives
 
-This upload package contains the website files at the repository root:
-- `index.html`
-- `styles.css`
-- `app.js`
+Static website: Indian art-style reference gallery (24 styles), story prompt generator with **Pehla Paksh** and **Doosra Paksh**, and Instagram profile link for @mythosmandala.
 
-## Important GitHub upload steps
-1. Open the repository's main page.
-2. Upload these three files from this ZIP to the same root folder as the existing files.
-3. When GitHub asks, replace/overwrite the existing `index.html`, `styles.css`, and `app.js` (do not create a second copy in a subfolder).
-4. Keep any existing repository files/folders that are not included here.
-5. Only after the three existing files are replaced, commit the changes.
-
-No art-style reference images are used. The 24 art styles are built into `app.js`.
+Upload/replace `index.html`, `app.js`, `styles.css`, and the `assets` folder in the Mythos Mandala GitHub repository. Keep `assets` intact so style reference pictures display.
