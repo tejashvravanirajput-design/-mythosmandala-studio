@@ -1,23 +1,13 @@
-# ReelKatha Studio Upgrade Pack
+# ReelKatha Studio — upgraded build
 
-This is a static, mobile-friendly prompt toolkit. It does NOT generate actual images, videos, or voices.
+Built on the user's original `index.html`, `app.js`, and `styles.css` files.
 
-## Included
-- Three separate story perspective modes (Ek Paksh, Doosra Paksh, Dono Paksh)
-- Cartoon Story Reel prompt builder inspired by the reference reel's format (not copied plot)
-- Parallel Universe Studio
-- Master Reel Prompt builder for scene image/video prompts only
-- 24 art style cards (12 existing + 12 new) with preview thumbnails
-- Voice tag helper (tags only, no voice synthesis)
-- Instagram floating link to @mythosmandala
+- Preserves the original 12 Indian art styles and adds 12 new styles (24 total).
+- Art-style reference thumbnails attempt to load automatically from Wikimedia Commons (no manual image downloads); if a result is unavailable, a fallback message is shown.
+- Adds three story perspectives, cartoon-style reel prompt builder, Parallel Universe prompt builder, and scene/image prompt helper.
+- Instagram floating profile link for @mythosmandala; profile image is attempted through an avatar proxy and falls back to initials if it cannot load.
+- Original script, voice tag lab, master prompt, progress tracker, and copy buttons remain.
 
-## Use
-Open `index.html` in a browser, or upload the files and `assets/` folder to your GitHub Pages repository. For GitHub Pages, replace the existing files in your repository with this package's files.
+Open `index.html` in a browser or deploy the files to GitHub Pages.
 
-## Files
-- index.html
-- styles.css
-- app.js
-- assets/style-01.jpg through style-24.jpg
-
-No API key is required.
+Updated bundle includes 24 art styles with bundled preview images, story-angle prompts, cartoon reel prompt, parallel-universe prompt, scene builder, voice tags, master prompt and Instagram link.
