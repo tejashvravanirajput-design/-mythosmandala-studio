@@ -47,6 +47,44 @@ const styles = [
     "name": "Andheri pauranik roshni",
     "code": "ART STYLE (andhera, pauranik mahal jaisa maahaul):\n- Background gehra neela-kaala #0B0D1A se neeche halka bhoora #2A1F16.\n- Sunehri patli lakeeron se mahal ke khambhe aur mehraab, halke se dikhein.\n- Upar se latakte diye aur taare, beech mein sunehri roshni ki kirnein, dhund ki parten.\n- Kirdaar saaf outline mein, peeche halka sunehra glow.\nANIMATION:\n- Diye jhilmilayein, dhund dheere bahe, sunehre kan upar uthein, glow saans ki tarah ghate-badhe."
   }
+  ,{
+    "name":"Kalamkari",
+    "code":"ART STYLE (Andhra Pradesh ki Kalamkari kala se prerit):\n- Haath se banayi hui kalam-jaisi bareek siyahi rekhaayein aur prakritik rang.\n- Rang: gerua #A64B32, indigo #263B63, haldi #D4A642, off-white #F4EBDD.\n- Bel-boote, kamal, lataayein aur pauranik kirdaar; kapdon aur background mein detailed floral motifs.\n- Har frame mein patla hand-painted border.\nANIMATION:\n- Rekhaayein dheere-dheere draw hon, rang wash ki tarah bharein, motifs halki movement karein."
+  },{
+    "name":"Phad painting",
+    "code":"ART STYLE (Rajasthan ki Phad scroll painting se prerit):\n- Lambi scroll-katha jaisi composition, ek frame mein kai chhote narrative moments.\n- Flat earthy colors: gerua, kesari, peela, hara, neela aur kaali outline.\n- Lok-devta aur lok-katha ke kirdaar bade, side-profile chehre aur expressive aankhon ke saath.\n- Upar aur neeche decorative floral border.\nANIMATION:\n- Scroll khulne ke saath scenes reveal hon, kirdaar ek-ek karke highlight hon."
+  },{
+    "name":"Cheriyal scroll",
+    "code":"ART STYLE (Telangana ki Cheriyal scroll kala se prerit):\n- Tez laal background #B8322A, cream aur kaali bold outlines.\n- Folk-story panel composition, gol chehre, badi aankhein, rang-birange costumes.\n- Har scene ko scroll ke ek alag panel mein dikhayein, borders mein repetitive patterns.\nANIMATION:\n- Vertical scroll movement, panel-by-panel reveal aur simple expressive gestures."
+  },{
+    "name":"Saura tribal art",
+    "code":"ART STYLE (Odisha ki Saura tribal painting se prerit):\n- Mitti ke rang ka background aur safed/cream geometric stick figures.\n- Insaan, ped, jaanwar aur suraj ko simple lines, triangles aur circles se banayein.\n- Ritual wall-painting jaisi balanced composition, repeated symbols aur rhythmic patterns.\nANIMATION:\n- Figures line-by-line draw hon, community activities mein coordinated movement ho."
+  },{
+    "name":"Bhil painting",
+    "code":"ART STYLE (Bhil adivasi painting se prerit):\n- Kirdaar, ped aur jaanwar rang-birange chhote dots se banein.\n- Bright earthy palette: yellow, red, green, blue, orange; handmade paper texture.\n- Dots ka density aur size form ko define kare, har scene mein lively organic patterns.\nANIMATION:\n- Dots ek-ek karke appear hon aur figures ke andar rangin pattern flow karein."
+  },{
+    "name":"Mysore painting",
+    "code":"ART STYLE (Mysore traditional painting se prerit):\n- Graceful devotional figures, delicate facial features aur fine linework.\n- Muted jewel tones, warm ivory, deep red, emerald green aur antique muted gold.\n- Gold-leaf inspired ornamental details, arches, jewellery aur carefully balanced symmetry.\nANIMATION:\n- Gold details par subtle shimmer, slow camera push-in aur gentle fabric movement."
+  },{
+    "name":"Kerala mural",
+    "code":"ART STYLE (Kerala mural painting se prerit):\n- Strong flowing outlines, expressive eyes aur graceful mythological figures.\n- Traditional palette: red, yellow, green, black and warm cream.\n- Lotus, foliage, temple-inspired ornamental framing and richly patterned costumes.\nANIMATION:\n- Figures graceful poses mein reveal hon, leaves and ornaments subtly move."
+  },{
+    "name":"Mughal miniature",
+    "code":"ART STYLE (Mughal miniature painting se prerit):\n- Intricate fine brushwork, carefully layered architecture and garden settings.\n- Jewel palette: muted ruby, lapis blue, emerald, ivory and antique gold accents.\n- Detailed textiles, patterned carpets, delicate foliage and precise perspective.\nANIMATION:\n- Slow lateral pan across miniature details, gentle movement in trees and garments."
+  },{
+    "name":"Rajasthani miniature",
+    "code":"ART STYLE (Rajasthani miniature painting se prerit):\n- Stylized side-profile faces, elongated eyes, fine contours and ornate costumes.\n- Saturated but balanced colors: saffron, vermilion, indigo, leaf green and ivory.\n- Palaces, jharokhas, lakes and decorative borders in miniature-painting composition.\nANIMATION:\n- Slow parallax between foreground palace, figures and distant landscape."
+  },{
+    "name":"Sanjhi paper art",
+    "code":"ART STYLE (Mathura ki Sanjhi paper-cut art se prerit):\n- Intricate symmetrical cut-paper silhouettes with delicate jaali-like negative spaces.\n- Ivory paper, muted maroon, deep indigo and antique gold accents.\n- Floral vines, peacocks, arches and mythological silhouettes with crisp edges.\nANIMATION:\n- Paper layers unfold gently, cut-out motifs reveal one after another."
+  },{
+    "name":"Kolam line art",
+    "code":"ART STYLE (South Indian Kolam floor designs se prerit):\n- Continuous looping white lines, dots and geometric symmetry on a warm earthy surface.\n- Add restrained turmeric yellow, vermilion and leaf-green accents.\n- Use kolam geometry as borders and scene transitions while keeping characters clearly readable.\nANIMATION:\n- Continuous line draws itself from dot to dot, forming the full pattern smoothly."
+  },{
+    "name":"Pichwai",
+    "code":"ART STYLE (Nathdwara ki Pichwai painting se prerit):\n- Ornate devotional compositions with lotus ponds, cows, peacocks and lush foliage.\n- Deep indigo, forest green, muted crimson, ivory and antique gold details.\n- Fine decorative patterns, symmetrical framing and richly detailed textiles.\nANIMATION:\n- Lotus petals open slowly, peacock feathers shimmer subtly and camera moves gently."
+  }
+
 ];
 const tags=[['[excited]','Excited / energetic'],['[whisper]','Whisper'],['[serious]','Serious'],['[calm]','Calm'],['[curious]','Curious'],['[warm]','Warm'],['[short pause]','Short pause'],['[laughing]','Laughing'],['[sad]','Sad'],['[dramatic]','Dramatic']];
 const topic=document.getElementById('topic'), scriptPrompt=document.getElementById('scriptPrompt');
@@ -69,7 +107,7 @@ document.getElementById('modalClose').onclick=()=>{modal.classList.remove('open'
 const items=['Script written','Voiceover created','Reel generated','Edits completed','Posted'];
 const checklist=document.getElementById('checklist');items.forEach((t,i)=>{const lab=document.createElement('label');lab.className='check';lab.innerHTML=`<input type="checkbox" data-check="${i}"><span>${t}</span>`;checklist.appendChild(lab)});
 checklist.querySelectorAll('input').forEach(c=>c.addEventListener('change',refreshProgress));function refreshProgress(){const n=[...checklist.querySelectorAll('input')].filter(c=>c.checked).length;document.getElementById('progressText').textContent=`${n} / 5`;document.getElementById('progressBar').style.width=(n*20)+'%';document.getElementById('congrats').textContent=n===5?'Done! Celebrate your reel, and remember to fact-check before posting.':''}
-const menu=document.querySelector('.menu');menu.onclick=()=>{const nav=document.querySelector('.topbar nav');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='60px';nav.style.right='16px';nav.style.flexDirection='column';nav.style.background='#181923';nav.style.padding='14px';nav.style.border='1px solid #333';nav.style.borderRadius='12px'};
+const menu=document.querySelector('.menu');menu.onclick=()=>{const nav=document.querySelector('.topbar nav');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='60px';nav.style.right='16px';nav.style.flexDirection='column';nav.style.background='#FFFCF5';nav.style.padding='14px';nav.style.border='1px solid #DCCFB7';nav.style.borderRadius='12px'};
 
 
 // Populate the two-sided story tool with the same 12 original art styles.

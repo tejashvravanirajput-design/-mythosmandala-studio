@@ -1,12 +1,15 @@
-# ReelKatha Studio — original website + requested additions
+# MythosMandala — Royal Heritage Theme
 
-This ZIP is based on the saved original ReelKatha Studio restore files. The existing dark-and-gold layout and original tools are retained.
+This upload package contains the website files at the repository root:
+- `index.html`
+- `styles.css`
+- `app.js`
 
-## Included
-- Original script prompt builder, voice-tag lab, master reel prompt, progress tracker and 12 original Indian art styles.
-- Existing cartoon, parallel-universe and scene prompt helper sections.
-- New coin-inspired two-sided story generator: Pehla Paksh and Doosra Paksh.
-- Floating Instagram link to https://www.instagram.com/mythosmandala/
-- No art-style reference pictures or reference-image assets.
+## Important GitHub upload steps
+1. Open the repository's main page.
+2. Upload these three files from this ZIP to the same root folder as the existing files.
+3. When GitHub asks, replace/overwrite the existing `index.html`, `styles.css`, and `app.js` (do not create a second copy in a subfolder).
+4. Keep any existing repository files/folders that are not included here.
+5. Only after the three existing files are replaced, commit the changes.
 
-Open `index.html` in a browser or upload the files to the root of the GitHub Pages repository.
+No art-style reference images are used. The 24 art styles are built into `app.js`.
