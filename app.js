@@ -110,16 +110,72 @@ function bindCopy(btnId,fieldId){document.getElementById(btnId).onclick=()=>copy
 const songMode=document.getElementById('songInputMode'), lyricsFields=document.getElementById('lyricsModeFields'), audioFields=document.getElementById('audioModeFields'), audioInput=document.getElementById('songAudioFile'), audioPlayer=document.getElementById('songAudioPlayer');
 songMode.addEventListener('change',()=>{const isAudio=songMode.value==='audio';lyricsFields.hidden=isAudio;audioFields.hidden=!isAudio;});
 if(audioInput&&audioPlayer){audioInput.addEventListener('change',()=>{if(audioPlayer.dataset.objectUrl)URL.revokeObjectURL(audioPlayer.dataset.objectUrl);const f=audioInput.files&&audioInput.files[0];if(f){const u=URL.createObjectURL(f);audioPlayer.src=u;audioPlayer.dataset.objectUrl=u;audioPlayer.hidden=false;}else audioPlayer.hidden=true;});}
-function songPrompt(){const mode=songMode.value;const lyrics=mode==='lyrics'?document.getElementById('songLyrics').value.trim():document.getElementById('audioOptionalLyrics').value.trim();const desc=mode==='audio'?document.getElementById('audioSongDescription').value.trim():'';const mood=document.getElementById('songMood').value;const style=document.getElementById('songArtStyle').value;const dur=document.getElementById('songDuration').value.trim()||'duration not specified';if(!lyrics&&!desc){toast(mode==='audio'?'Add a song description or lyrics first':'Paste lyrics first');return '';}return `SONG VISUALIZER — ${mode.toUpperCase()} MODE
-Mood: ${mood}
-Animation style: ${style}
-Song duration: ${dur}
-${desc?'Song description: '+desc+'\n':''}${lyrics?'Lyrics:\n'+lyrics+'\n':''}
-TASK: Create a scene-by-scene animated music-video prompt plan aligned to the song story, emotional progression, and lyric sections. Use ${style} animation look consistently.
+function songPrompt(){
+ const mode=songMode.value;
+ const lyrics=mode==='lyrics'?document.getElementById('songLyrics').value.trim():document.getElementById('audioOptionalLyrics').value.trim();
+ const desc=mode==='audio'?document.getElementById('audioSongDescription').value.trim():'';
+ const mood=document.getElementById('songMood').value;
+ const style=document.getElementById('songArtStyle').value;
+ const dur=document.getElementById('songDuration').value.trim()||'Please determine from the attached audio';
+ const reference=document.getElementById('songReferenceUrl').value.trim();
+ if(!lyrics&&!desc&&mode==='lyrics'){toast('Paste lyrics first');return '';}
+ if(mode==='audio'&&!desc&&!lyrics&&!audioInput.files.length){toast('Select an MP3 or add song description/lyrics first');return '';}
+ return `MYTHOSMANDALA — SONG VISUALIZER MASTER PROMPT FOR CLAUDE
 
-AUTOMATIC CHARACTERS: Infer characters only from the song narrative. Create one main character if appropriate and distinct supporting characters only when story needs them; do not add unnecessary characters. Generate each character’s unique identity sheet (name/role, apparent age, face, skin tone where story context permits, hairstyle, outfit, silhouette, accessories, personality/body language). Never reuse the same appearance across different characters. Keep each character’s own appearance stable in every scene; repeat concise character identifiers in scene prompts. Character appearance is decided automatically from song context; do not ask the user to choose it.
+IMPORTANT WORKFLOW FOR THE USER:
+1. In this same Claude conversation, attach the original song file (MP3/WAV/M4A) if available.
+2. Paste this entire master prompt after attaching the audio.
+3. If no audio is attached, use the supplied lyrics/description and clearly state what cannot be verified. Never pretend to have heard audio that is not accessible.
 
-OUTPUT: 1) brief song story/emotional arc, 2) character roster with separate looks, 3) scene list aligned to lyrics or described song sections, 4) for each scene: lyric/section, duration estimate, setting, character(s), action/emotion, shot size, camera movement, lighting, animation movement, transition, detailed video prompt, 5) consistency reminders and final negative prompt (no accidental character redesign, no changing outfits/face unless story explicitly calls for it). Vertical 9:16 video, cinematic composition. Prompt text only; do not claim to generate/render video. Audio file has not been automatically transcribed or analyzed; use only the supplied description and lyrics as context.`;}
+YOUR ROLE:
+Act as an award-winning music-video director, cinematic storyboard artist, animation director, editor, lyric-typography designer and visual continuity supervisor. Build an original, emotionally powerful animated song visualizer. Take inspiration from the visual grammar of the optional reference (pacing, framing, transitions, atmosphere and typography only); do not copy its characters, shots, story, or exact creative expression.
+
+INPUT SETTINGS:
+Input mode: ${mode.toUpperCase()}
+Mood preference: ${mood}
+Animation visual style: ${style}
+Approximate duration: ${dur}
+${reference?'Visual inspiration reference (optional): '+reference+'\nIf you can access it, analyze its broad visual language only. If you cannot access it, do not claim to have viewed it; proceed with the chosen style.\n':''}${desc?'User song/story description:\n'+desc+'\n':''}${lyrics?'Provided lyrics (preserve wording; do not invent missing lines):\n'+lyrics+'\n':''}
+
+PHASE 1 — ACTUALLY UNDERSTAND THE SONG:
+If an audio file is attached and accessible, listen to/analyze the actual audio. Identify language, vocal structure, intro/verse/chorus/bridge/outro, approximate duration, tempo feel, emotional changes, instrumental breaks, pauses, drops, rises and major musical beats. Use timestamps where you can support them. If exact timestamps cannot be measured, label them estimates. Do not fabricate lyrics; transcribe only what is clearly audible and mark uncertain words. If lyrics are supplied, preserve them and compare them with the audio where possible. If no audio is accessible, say so and work only from supplied lyrics/description.
+
+PHASE 2 — ORIGINAL CREATIVE CONCEPT:
+Create one coherent visual narrative that follows the song's emotional journey rather than a random montage. Establish a striking opening image in the first 1–3 seconds, a clear visual hook, progression, emotional high point, memorable final image and a satisfying ending. Use recurring visual motifs and meaningful visual metaphors. Keep the concept original; do not imitate an existing music video shot-for-shot.
+
+PHASE 3 — AUTOMATIC CHARACTER BIBLE:
+Infer the right number of characters from the song. Do not force a character into a song that works better with symbolic or environmental storytelling. Design each character separately: name/role, age range where relevant, face, hairstyle, silhouette, outfit, accessories, personality, body language and signature colors. Distinguish every character clearly. Create a concise reference-sheet prompt for each character. Lock face, proportions, hairstyle, outfit, accessories and palette across all scenes unless the story intentionally shows a change. Never merge or randomly redesign characters.
+
+PHASE 4 — FULL SONG-TO-VISUAL MAP:
+Divide the complete song into scenes in chronological order. Cover the entire song, including instrumental sections. For every scene provide: timestamp range, song section/lyric line or instrumental cue, emotional intention, location/background, characters, action, composition, shot size, camera movement, lighting, color palette, animation movement, transition into the next scene, and a detailed generation-ready visual/video prompt. Match cuts and transitions to meaningful beats and musical changes. Vary shot scale and motion while maintaining visual continuity. Do not leave unexplained gaps in the timeline.
+
+PHASE 5 — ANIMATED LYRIC TYPOGRAPHY:
+Plan on-screen lyrics line-by-line. Give exact or estimated appearance timing, placement, font personality, size hierarchy, motion/animation, word emphasis and exit transition. Keep text readable on a phone screen, inside safe margins, and synchronized with the vocal. Highlight only meaningful words. Never cover important faces or actions. If lyrics are uncertain, do not invent captions.
+
+PHASE 6 — CINEMATIC DIRECTION:
+Use ${style} consistently across character designs, backgrounds, effects and transitions. Specify depth, foreground/background layers, lens/framing language, camera movement, lighting, atmosphere, texture, motion intensity and transition design. Use visual rhythm: calmer movement for intimate passages and stronger movement for climaxes. Avoid excessive effects that distract from the song.
+
+PHASE 7 — FINAL DELIVERABLES:
+A. Song analysis and emotional arc.
+B. One-paragraph original visual concept.
+C. Character bible and separate character reference prompts.
+D. Complete timestamped scene-by-scene storyboard for the full song.
+E. Detailed generation-ready video prompts for every scene.
+F. Lyric typography and synchronization plan.
+G. Transition, camera and editing plan.
+H. Global visual consistency rules and negative prompt.
+I. Final quality-control checklist for lyrics, timing, character continuity, aspect ratio and ending.
+
+DELIVERY FORMAT:
+- Default output: vertical 9:16 Instagram Reel / short-form music visualizer, cinematic and mobile-first.
+- Keep the main subject and lyrics within mobile-safe margins.
+- State suggested frame rate and resolution as production recommendations, not as a claim that you have rendered a video.
+- Provide prompts and a production plan only unless I explicitly ask you to use available video-generation tools.
+- Do not claim to export, render or attach a finished MP4 unless you actually can.
+- Be specific, practical and detailed. Do not stop at generic advice. If the song is long, cover it from beginning to end.
+
+Now analyze the attached song (if accessible) and create the complete Song Visualizer production package.`;
+}
 document.getElementById('generateSongPrompts').addEventListener('click',()=>{document.getElementById('songVisualOutput').value=songPrompt();});document.getElementById('copySongPrompts').addEventListener('click',()=>copyText(document.getElementById('songVisualOutput').value));
 
 // Instagram avatar uses an avatar proxy; gracefully falls back to initials/gradient if blocked.
