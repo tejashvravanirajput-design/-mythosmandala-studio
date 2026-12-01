@@ -1,15 +1,5 @@
-# MythosMandala — Royal Heritage Theme
+# MythosMandala
 
-This upload package contains the website files at the repository root:
-- `index.html`
-- `styles.css`
-- `app.js`
+Upload these four files to your GitHub Pages repository (extract the ZIP first): `index.html`, `styles.css`, `app.js`, and `README.md`. This version preserves the existing website sections and adds a separate Song Visualizer prompt-builder. No reference art images or assets are included.
 
-## Important GitHub upload steps
-1. Open the repository's main page.
-2. Upload these three files from this ZIP to the same root folder as the existing files.
-3. When GitHub asks, replace/overwrite the existing `index.html`, `styles.css`, and `app.js` (do not create a second copy in a subfolder).
-4. Keep any existing repository files/folders that are not included here.
-5. Only after the three existing files are replaced, commit the changes.
-
-No art-style reference images are used. The 24 art styles are built into `app.js`.
+Song Visualizer works locally for lyrics/description-based scene prompt generation. Audio file upload and playback are provided, but automatic transcription/beat detection requires additional audio processing/API and is not included.
