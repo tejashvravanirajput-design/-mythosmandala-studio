@@ -85,7 +85,7 @@ const handle=document.getElementById('handle'), plainScript=document.getElementB
 function updateMaster(){let sty=styles.find(s=>s.name===selectedStyle.value);masterPrompt.value=`Create a copy-ready production prompt package only. Do NOT generate images, audio, or video, and do NOT render an MP4. The selected Art Style must control every scene visual and each scene image prompt; image prompts are included inside the chosen style workflow, not as a separate image-generator tool.\n\nSCRIPT (plain, no emotion tags):\n${plainScript.value||'[Paste plain script here]'}\n\nSTYLE: ${sty?sty.code:'[Choose one style card below and insert its code]'}\n\nREEL FORMAT: Plan a vertical reel (9:16), 60–75 seconds. Provide scene timing suggestions only; no media rendering.\nTIMING: Find pauses in the audio and align script lines to pauses. Change scenes on meaningful beats. Captions sync to spoken lines. State any timing estimates.\nART & SCENE PROMPTS: Use the selected Art Style as the exact visual direction. Include character reference notes and a concise scene-by-scene image prompt in that art style, with consistent characters. Prompts only—do not generate images.\nCAPTIONS: Large, bold, readable Hinglish captions with dark outline. Highlight important words. Never show emotion tags in captions.\nAUDIO NOTES: Suggest optional background music and sound effects in text only; do not create audio.\nWATERMARK: ${handle.value||'[your handle]'} in upper-right corner throughout.\nOUTPUT: Script/scene plan, visual notes and image prompts in selected style, caption suggestions, sound notes, and fact-check/source caveats. No previews or media generation.`}
 handle.addEventListener('input',updateMaster);plainScript.addEventListener('input',updateMaster);selectedStyle.addEventListener('input',updateMaster);updateMaster();
 const grid=document.getElementById('styleGrid');
-styles.forEach((s,i)=>{s.code += "\nSCENE IMAGE PROMPT FORMAT (apply this style to every scene): [character reference + scene action + setting + camera/framing + lighting + selected art-style details + consistent character design; vertical 9:16; no lettering unless requested]. Produce prompt text only—do not generate the image."; let card=document.createElement('article');card.className='style-card';card.innerHTML=`<h3>${String(i+1).padStart(2,'0')} · ${escapeHtml(s.name)}</h3><p>Art direction and scene prompt format in this style. No reference image files required.</p><div class="style-actions"><button class="secondary apply">Use in prompt</button><button class="secondary copycode">Copy code</button><button class="secondary view">View code</button></div>`;card.querySelector('.apply').onclick=()=>{selectedStyle.value=s.name;updateMaster();document.getElementById('master').scrollIntoView({behavior:'smooth'});toast('Style added to master prompt')};card.querySelector('.copycode').onclick=()=>copyText(s.code);card.querySelector('.view').onclick=()=>showStyle(s);grid.appendChild(card);});
+styles.forEach((s,i)=>{s.code += "\nSCENE IMAGE PROMPT FORMAT (apply this style to every scene): [character reference + scene action + setting + camera/framing + lighting + selected art-style details + consistent character design; vertical 9:16; no lettering unless requested]. Produce prompt text only—do not generate the image."; let card=document.createElement('article');card.className='style-card';card.innerHTML=`<h3>${String(i+1).padStart(2,'0')} · ${escapeHtml(s.name)}</h3><p>Art direction and scene prompt format in this style. No reference image files required.</p><div class="style-actions"><button class="secondary apply">Use in prompt</button><button class="secondary copycode">Copy code</button><button class="secondary view">View code</button></div>`;card.querySelector('.apply').onclick=()=>{selectedStyle.value=s.name;updateMaster();if(songArtStyle) songArtStyle.value=s.name;document.getElementById('master').scrollIntoView({behavior:'smooth'});toast('Style added to master prompt and Song Visualizer')};card.querySelector('.copycode').onclick=()=>copyText(s.code);card.querySelector('.view').onclick=()=>showStyle(s);grid.appendChild(card);});
 function escapeHtml(str){return str.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.copy').forEach(btn=>btn.onclick=()=>copyText(document.getElementById(btn.dataset.copy).value));
 function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard')).catch(()=>fallbackCopy(t));if(!navigator.clipboard)fallbackCopy(t)}
@@ -106,77 +106,117 @@ const cartoonTopic=document.getElementById('cartoonTopic'),cartoonOutput=documen
 const parallelTopic=document.getElementById('parallelTopic'),parallelOutput=document.getElementById('parallelOutput');function updateParallel(){parallelOutput.value=`What-if topic: ${parallelTopic.value||'[topic]'}\n\nDevelop a Parallel Universe / alternate-reality story reel in Hinglish, 60–75 seconds. Start with an intriguing “Agar…” hook. Clearly label the premise as fictional alternate history/reality; build a plausible internal world, show 4–6 visual scenes, consistent character designs, emotional voice tags, captions and scene image prompt TEXT in the selected Art Style card. Do not generate images. Keep factual context separate from invented alternate events.`}parallelTopic.addEventListener('input',updateParallel);updateParallel();
 function bindCopy(btnId,fieldId){document.getElementById(btnId).onclick=()=>copyText(document.getElementById(fieldId).value)}bindCopy('modeCopy','modeOutput');bindCopy('cartoonCopy','cartoonOutput');bindCopy('parallelCopy','parallelOutput');
 
-// Song Visualizer: prompt-only client-side workflow; no server transcription/AI analysis.
-const songMode=document.getElementById('songInputMode'), lyricsFields=document.getElementById('lyricsModeFields'), audioFields=document.getElementById('audioModeFields'), audioInput=document.getElementById('songAudioFile'), audioPlayer=document.getElementById('songAudioPlayer');
-songMode.addEventListener('change',()=>{const isAudio=songMode.value==='audio';lyricsFields.hidden=isAudio;audioFields.hidden=!isAudio;});
-if(audioInput&&audioPlayer){audioInput.addEventListener('change',()=>{if(audioPlayer.dataset.objectUrl)URL.revokeObjectURL(audioPlayer.dataset.objectUrl);const f=audioInput.files&&audioInput.files[0];if(f){const u=URL.createObjectURL(f);audioPlayer.src=u;audioPlayer.dataset.objectUrl=u;audioPlayer.hidden=false;}else audioPlayer.hidden=true;});}
+// Song Visualizer: lyrics-only, copy-ready prompt package. No media is generated or rendered.
+const songLyrics=document.getElementById('songLyrics');
+const songArtStyle=document.getElementById('songArtStyle');
+const songMood=document.getElementById('songMood');
+const songDuration=document.getElementById('songDuration');
+const songHandle=document.getElementById('songHandle');
+const songVisualOutput=document.getElementById('songVisualOutput');
+// Reuse the exact same Art Style catalogue used by the existing Styles section.
+const songStyleNames=new Set();styles.forEach(s=>{if(songStyleNames.has(s.name))return;songStyleNames.add(s.name);const option=document.createElement('option');option.value=s.name;option.textContent=s.name;songArtStyle.appendChild(option);});
+// If a style was already selected in the Master Prompt, carry it into Song Visualizer.
+if(selectedStyle.value && styles.some(s=>s.name===selectedStyle.value)) songArtStyle.value=selectedStyle.value;
 function songPrompt(){
- const mode=songMode.value;
- const lyrics=mode==='lyrics'?document.getElementById('songLyrics').value.trim():document.getElementById('audioOptionalLyrics').value.trim();
- const desc=mode==='audio'?document.getElementById('audioSongDescription').value.trim():'';
- const mood=document.getElementById('songMood').value;
- const style=document.getElementById('songArtStyle').value;
- const dur=document.getElementById('songDuration').value.trim()||'Please determine from the attached audio';
- const reference=document.getElementById('songReferenceUrl').value.trim();
- if(!lyrics&&!desc&&mode==='lyrics'){toast('Paste lyrics first');return '';}
- if(mode==='audio'&&!desc&&!lyrics&&!audioInput.files.length){toast('Select an MP3 or add song description/lyrics first');return '';}
- return `MYTHOSMANDALA — SONG VISUALIZER MASTER PROMPT FOR CLAUDE
+ const lyrics=songLyrics.value.trim();
+ const styleName=songArtStyle.value;
+ const chosenStyle=styles.find(s=>s.name===styleName);
+ const mood=songMood.value;
+ const duration=songDuration.value.trim()||'Not supplied; infer pacing from lyric length and clearly label all timing as estimates.';
+ const watermark=songHandle.value.trim()||'@mythosmandala';
+ if(!lyrics){toast('Pehle song ke lyrics paste karo');songLyrics.focus();return '';}
+ if(!chosenStyle){toast('Pehle MythosMandala Art Style chuno');songArtStyle.focus();return '';}
+ return `MYTHOSMANDALA — SONG VISUALIZER PRODUCTION PROMPT PACKAGE
 
-IMPORTANT WORKFLOW FOR THE USER:
-1. In this same Claude conversation, attach the original song file (MP3/WAV/M4A) if available.
-2. Paste this entire master prompt after attaching the audio.
-3. If no audio is attached, use the supplied lyrics/description and clearly state what cannot be verified. Never pretend to have heard audio that is not accessible.
+IMPORTANT OUTPUT RULE:
+Create a copy-ready production prompt package only. Do NOT generate images, audio, or video, and do NOT render an MP4. Return text prompts and production instructions only. Do not show previews or claim that any media has been created.
+
+SONG LYRICS (preserve the supplied words; do not invent missing lines):
+${lyrics}
+
+SELECTED ART STYLE — MUST CONTROL EVERY SCENE:
+STYLE NAME: ${styleName}
+${chosenStyle.code}
+The selected Art Style above is the single visual source of truth. Apply its palette, linework, textures, character treatment, environments, motifs, lighting language and animation qualities to EVERY scene, every character reference, every scene image prompt and every motion/video prompt. Do not drift into another style or mix unrelated styles. Image prompts are part of this selected-style workflow, not a separate image-generator tool.
+
+SONG SETTINGS:
+Mood preference: ${mood}
+Song duration: ${duration}
+Format: vertical 9:16 music visualizer / reel. Cover the complete song narrative represented by the supplied lyrics. Watermark: ${watermark}, fixed in the upper-right safe area throughout.
 
 YOUR ROLE:
-Act as an award-winning music-video director, cinematic storyboard artist, animation director, editor, lyric-typography designer and visual continuity supervisor. Build an original, emotionally powerful animated song visualizer. Take inspiration from the visual grammar of the optional reference (pacing, framing, transitions, atmosphere and typography only); do not copy its characters, shots, story, or exact creative expression.
+Act as a music-video creative director, lyric storyteller, storyboard artist, animation director, cinematographer, caption designer and visual-continuity supervisor. Read and interpret the lyrics carefully. Understand the meaning, story, imagery, symbols, relationships, changes in emotion and lyrical progression. Build one coherent original visual narrative that follows the lyrics from beginning to end—not a random collection of unrelated images.
 
-INPUT SETTINGS:
-Input mode: ${mode.toUpperCase()}
-Mood preference: ${mood}
-Animation visual style: ${style}
-Approximate duration: ${dur}
-${reference?'Visual inspiration reference (optional): '+reference+'\nIf you can access it, analyze its broad visual language only. If you cannot access it, do not claim to have viewed it; proceed with the chosen style.\n':''}${desc?'User song/story description:\n'+desc+'\n':''}${lyrics?'Provided lyrics (preserve wording; do not invent missing lines):\n'+lyrics+'\n':''}
+PHASE 1 — LYRIC UNDERSTANDING:
+1. Identify the language, central theme, narrative, point of view, characters (if any), locations, symbols and emotional progression from the lyrics.
+2. Divide the lyrics into meaningful sections such as intro, verse, chorus, bridge, refrain and outro only where supported by the text. Do not invent sections that are not evident.
+3. Preserve the lyric wording exactly when quoting lines. Do not add new lyrics or change the song's meaning.
+4. Infer the mood from the lyrics while respecting the user's mood preference. If the preference is automatic, determine it from the lyrics.
+5. If the lyrics are abstract or non-narrative, use a coherent symbolic visual concept instead of forcing unnecessary characters or a literal plot.
 
-PHASE 1 — ACTUALLY UNDERSTAND THE SONG:
-If an audio file is attached and accessible, listen to/analyze the actual audio. Identify language, vocal structure, intro/verse/chorus/bridge/outro, approximate duration, tempo feel, emotional changes, instrumental breaks, pauses, drops, rises and major musical beats. Use timestamps where you can support them. If exact timestamps cannot be measured, label them estimates. Do not fabricate lyrics; transcribe only what is clearly audible and mark uncertain words. If lyrics are supplied, preserve them and compare them with the audio where possible. If no audio is accessible, say so and work only from supplied lyrics/description.
+PHASE 2 — ORIGINAL VISUAL CONCEPT:
+Create a concise central concept that translates the lyrics into visual storytelling. Establish a memorable opening visual, progression, meaningful visual motifs, emotional/visual climax and a satisfying final image. Every scene must connect to a lyric, a lyrical idea or a clearly identified instrumental/transition passage. Avoid random filler and avoid copying an existing music video.
 
-PHASE 2 — ORIGINAL CREATIVE CONCEPT:
-Create one coherent visual narrative that follows the song's emotional journey rather than a random montage. Establish a striking opening image in the first 1–3 seconds, a clear visual hook, progression, emotional high point, memorable final image and a satisfying ending. Use recurring visual motifs and meaningful visual metaphors. Keep the concept original; do not imitate an existing music video shot-for-shot.
+PHASE 3 — CHARACTER BIBLE & CONTINUITY:
+Infer only the characters required by the lyrics. If no character is needed, use symbolic/environmental storytelling. For each character provide: name or role, approximate age where relevant, facial features, hairstyle, silhouette, outfit, accessories, signature colours, personality and body language. Create a separate concise character-reference IMAGE PROMPT for each character in the exact selected Art Style. Lock each character's face, proportions, hairstyle, outfit, accessories and palette across all scenes. Do not merge characters or redesign them between scenes unless the lyrics explicitly require a change.
 
-PHASE 3 — AUTOMATIC CHARACTER BIBLE:
-Infer the right number of characters from the song. Do not force a character into a song that works better with symbolic or environmental storytelling. Design each character separately: name/role, age range where relevant, face, hairstyle, silhouette, outfit, accessories, personality, body language and signature colors. Distinguish every character clearly. Create a concise reference-sheet prompt for each character. Lock face, proportions, hairstyle, outfit, accessories and palette across all scenes unless the story intentionally shows a change. Never merge or randomly redesign characters.
+PHASE 4 — FULL SONG SCENE BREAKDOWN:
+Divide the complete song into a logical chronological sequence of scenes. Use the lyric lines as the primary guide. For every scene provide:
+- Scene number and estimated timestamp range.
+- Exact lyric line(s) or lyric idea represented.
+- Scene purpose and emotional intention.
+- Setting, background and important visual motifs.
+- Characters and their specific actions, or symbolic visual action.
+- Shot size, composition, camera angle and camera movement.
+- Lighting, atmosphere, depth and selected-style colour palette.
+- Animation/motion direction and transition into the next scene.
+- A concise, generation-ready SCENE IMAGE PROMPT in the selected Art Style.
+- A separate concise MOTION / VIDEO PROMPT describing how that scene should move, while remaining faithful to the selected Art Style.
 
-PHASE 4 — FULL SONG-TO-VISUAL MAP:
-Divide the complete song into scenes in chronological order. Cover the entire song, including instrumental sections. For every scene provide: timestamp range, song section/lyric line or instrumental cue, emotional intention, location/background, characters, action, composition, shot size, camera movement, lighting, color palette, animation movement, transition into the next scene, and a detailed generation-ready visual/video prompt. Match cuts and transitions to meaningful beats and musical changes. Vary shot scale and motion while maintaining visual continuity. Do not leave unexplained gaps in the timeline.
+SCENE IMAGE PROMPT FORMAT (repeat for every scene):
+[consistent character reference + lyric-specific scene action + setting/background + composition/camera framing + lighting/atmosphere + exact selected Art Style details + palette/material/texture + continuity notes; vertical 9:16; no lettering unless requested].
+Each scene image prompt must explicitly include the selected Art Style details. Never write a generic prompt that could belong to a different style. Prompt text only—do not generate the image.
 
-PHASE 5 — ANIMATED LYRIC TYPOGRAPHY:
-Plan on-screen lyrics line-by-line. Give exact or estimated appearance timing, placement, font personality, size hierarchy, motion/animation, word emphasis and exit transition. Keep text readable on a phone screen, inside safe margins, and synchronized with the vocal. Highlight only meaningful words. Never cover important faces or actions. If lyrics are uncertain, do not invent captions.
+PHASE 5 — TIMING & LYRIC CAPTIONS:
+1. Suggest scene timing based on lyric order, line length, repetition and the supplied song duration.
+2. Because only lyrics are supplied, do not claim to have listened to audio, detected beats, found pauses or measured exact timestamps. Clearly label all timings as estimates.
+3. Align each caption to the corresponding lyric line or phrase. Preserve the supplied wording; do not invent or silently rewrite lyrics.
+4. Suggest large, bold, mobile-readable Hinglish captions with a dark outline, safe margins and selected-word highlights. Keep captions away from faces and important action.
+5. Never display emotion tags, production notes or scene labels as captions. If lyrics are not in Hinglish, preserve their original language unless a translation is explicitly requested.
 
-PHASE 6 — CINEMATIC DIRECTION:
-Use ${style} consistently across character designs, backgrounds, effects and transitions. Specify depth, foreground/background layers, lens/framing language, camera movement, lighting, atmosphere, texture, motion intensity and transition design. Use visual rhythm: calmer movement for intimate passages and stronger movement for climaxes. Avoid excessive effects that distract from the song.
+PHASE 6 — VISUAL MOTION & EDITING NOTES:
+Describe camera movement, parallax, character motion, environmental animation, transitions and visual rhythm in text. Let movement intensify or soften according to the lyrical progression. Keep motion physically and stylistically consistent. Do not request actual rendering or generation.
 
-PHASE 7 — FINAL DELIVERABLES:
-A. Song analysis and emotional arc.
-B. One-paragraph original visual concept.
-C. Character bible and separate character reference prompts.
-D. Complete timestamped scene-by-scene storyboard for the full song.
-E. Detailed generation-ready video prompts for every scene.
-F. Lyric typography and synchronization plan.
-G. Transition, camera and editing plan.
-H. Global visual consistency rules and negative prompt.
-I. Final quality-control checklist for lyrics, timing, character continuity, aspect ratio and ending.
+PHASE 7 — AUDIO NOTES (TEXT ONLY):
+Suggest optional background-music treatment, instrumental emphasis and sound effects only when they complement the song. Do not create, synthesize, modify or output audio. Do not recommend adding music over the original song in a way that obscures its vocals.
 
-DELIVERY FORMAT:
-- Default output: vertical 9:16 Instagram Reel / short-form music visualizer, cinematic and mobile-first.
-- Keep the main subject and lyrics within mobile-safe margins.
-- State suggested frame rate and resolution as production recommendations, not as a claim that you have rendered a video.
-- Provide prompts and a production plan only unless I explicitly ask you to use available video-generation tools.
-- Do not claim to export, render or attach a finished MP4 unless you actually can.
-- Be specific, practical and detailed. Do not stop at generic advice. If the song is long, cover it from beginning to end.
+PHASE 8 — WATERMARK & FORMAT:
+Keep ${watermark} in the upper-right corner throughout, small but readable and inside the vertical 9:16 safe area. Keep faces, important action and captions within mobile-safe margins. All visual descriptions and prompts must remain in the selected Art Style.
 
-Now analyze the attached song (if accessible) and create the complete Song Visualizer production package.`;
+PHASE 9 — FINAL OUTPUT ORDER:
+A. Short lyric interpretation and emotional/story arc.
+B. Original visual concept.
+C. Character bible and separate character-reference image prompts.
+D. Complete scene-by-scene timeline covering the lyrics from beginning to end.
+E. For every scene: visual notes, selected-style scene image prompt and motion/video prompt.
+F. Lyric caption plan with timing estimates and highlighted words.
+G. Camera, animation and transition notes.
+H. Text-only audio/sound suggestions.
+I. Character and Art Style continuity rules plus negative prompt (things to avoid).
+J. Timing assumptions and any uncertainties caused by having lyrics only.
+K. Fact-check/source caveats if the lyrics refer to mythology, history, religion or real people; distinguish documented sources, traditions and creative interpretation.
+
+FINAL QUALITY RULES:
+- The selected Art Style must govern every scene, character reference, scene image prompt and motion/video prompt.
+- No separate image-generator feature or tool; image prompts stay inside each scene's chosen-style workflow.
+- No generated images, audio, video, previews, or rendered MP4.
+- Do not claim exact beat-sync or audio pause detection from lyrics alone.
+- Keep characters, costumes, palettes, locations and visual motifs consistent.
+- Make the output detailed, practical, original and ready to copy into the user's chosen creative workflow.
+
+Now create the complete Song Visualizer production prompt package from the supplied lyrics.`;
 }
-document.getElementById('generateSongPrompts').addEventListener('click',()=>{document.getElementById('songVisualOutput').value=songPrompt();});document.getElementById('copySongPrompts').addEventListener('click',()=>copyText(document.getElementById('songVisualOutput').value));
-
+document.getElementById('generateSongPrompts').addEventListener('click',()=>{songVisualOutput.value=songPrompt();});
+document.getElementById('copySongPrompts').addEventListener('click',()=>{if(songVisualOutput.value.trim())copyText(songVisualOutput.value);else toast('Pehle production prompt generate karo');});
 // Instagram avatar uses an avatar proxy; gracefully falls back to initials/gradient if blocked.
 const avatar=document.getElementById('instaAvatar');if(avatar){avatar.src='https://unavatar.io/instagram/mythosmandala';avatar.onerror=()=>{avatar.style.display='none';avatar.parentElement.classList.add('avatar-fallback');avatar.parentElement.insertAdjacentHTML('afterbegin','<span class="avatar-initials">MM</span>')}}
