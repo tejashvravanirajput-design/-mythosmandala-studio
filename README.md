@@ -1,5 +1,7 @@
-# MythosMandala
+# MythosMandala Spatial UI upgrade
 
-Upload these four files to your GitHub Pages repository (extract the ZIP first): `index.html`, `styles.css`, `app.js`, and `README.md`. This version preserves the existing website sections and adds a separate Song Visualizer prompt-builder. No reference art images or assets are included.
+Upload/replace the three files in your GitHub Pages repository and commit. This build keeps existing tool sections, adds the spatial launchpad dashboard and Song Visualizer (lyrics/audio upload player, 16 animation styles, automatic story-based character roster/consistency prompt).
 
-Song Visualizer works locally for lyrics/description-based scene prompt generation. Audio file upload and playback are provided, but automatic transcription/beat detection requires additional audio processing/API and is not included.
+Audio uploads are playable locally in the browser. This static site does not automatically transcribe or analyze uploaded audio; Audio Mode requires a song description and/or lyrics for context.
+
+No art-style reference image assets are included.
