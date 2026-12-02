@@ -1,18 +1,15 @@
-# MythosMandala — Song Visualizer lyrics-only update
+# MythosMandala — Royal Heritage Theme
 
-This ZIP preserves the existing MythosMandala site files and changes only the Song Visualizer section and its prompt-generation logic.
+This upload package contains the website files at the repository root:
+- `index.html`
+- `styles.css`
+- `app.js`
 
-## Song Visualizer
-- Paste song lyrics.
-- Select one of the existing MythosMandala Art Styles.
-- Optionally set mood, song duration and watermark.
-- Generate a copy-ready production prompt package with lyric interpretation, character references, scene timing estimates, scene-by-scene image prompts in the selected Art Style, motion/video prompts, captions, editing notes, audio suggestions and source caveats.
-- The website only creates text prompts. It does not generate images, audio, video or MP4 files.
-- Since the input is lyrics only, timestamps are estimates; the site does not analyze or listen to audio.
+## Important GitHub upload steps
+1. Open the repository's main page.
+2. Upload these three files from this ZIP to the same root folder as the existing files.
+3. When GitHub asks, replace/overwrite the existing `index.html`, `styles.css`, and `app.js` (do not create a second copy in a subfolder).
+4. Keep any existing repository files/folders that are not included here.
+5. Only after the three existing files are replaced, commit the changes.
 
-## Upload to GitHub Pages
-1. Extract this ZIP.
-2. Upload/replace `index.html`, `app.js` and `styles.css` in the same folder as your current site.
-3. Keep the files together in the repository root, then commit changes.
-
-No reference images or assets are required.
+No art-style reference images are used. The 24 art styles are built into `app.js`.
